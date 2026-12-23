@@ -15,7 +15,7 @@ export default function ProjectPage() {
   const project = getProject(id);
   if (!project) return <NotFound />;
 
-  const { title, date, description, github, Body } = project;
+  const { title, date, github, Body } = project;
 
   return (
     <Section id="project" accent="blue">
@@ -32,7 +32,6 @@ export default function ProjectPage() {
         <p className="mt-2 text-muted">
           {date.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
         </p>
-        <p className="mt-4 text-lg">{description}</p>
         {github && (
           <a
             href={github}

@@ -6,7 +6,7 @@ github: https://github.com/NabilAldihni/rust-shark
 image: cover.png
 ---
 
-A [packet sniffer](https://en.wikipedia.org/wiki/Packet_analyzer) is a tool that displays internet traffic to and from your device. Rust Shark is Linux Terminal User Interface (TUI) packet sniffer application built with Rust.
+A [packet sniffer](https://en.wikipedia.org/wiki/Packet_analyzer) is a tool that displays your incoming and outgoing internet traffic. Rust Shark is Linux Terminal User Interface (TUI) packet sniffer application built with Rust.
 
 ![Rust Shark packet capture screen](rustshark.png)
 It features:
