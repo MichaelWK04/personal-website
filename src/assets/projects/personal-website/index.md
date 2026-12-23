@@ -1,6 +1,6 @@
 ---
 title: "Personal Portfolio Website"
-date: 2026-12
+start: 2026-12
 description: "The site you're currently looking at."
 github: https://github.com/MichaelWK04/personal-website
 ---

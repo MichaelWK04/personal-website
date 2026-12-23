@@ -4,7 +4,9 @@ import type { ComponentType } from "react";
 export type Project = {
   id: string;
   title: string;
-  date: Date;
+  start: Date;
+  /** Left out when the project took a month or less. */
+  end?: Date | "present";
   description: string;
   image?: string;
   github?: string;

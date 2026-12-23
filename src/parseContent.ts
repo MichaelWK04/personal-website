@@ -14,6 +14,11 @@ function idFromPath(path: string) {
   return file === "index.md" ? parts.pop()! : file.replace(/\.md$/, "");
 }
 
+/** Ongoing content sorts first, then the most recently finished. */
+function sortTime({ start, end }: { start: Date; end?: Date | "present" }) {
+  return end === "present" ? Infinity : (end ?? start).getTime();
+}
+
 export function parseContent(files: Record<string, ContentFile>) {
   return Object.entries(files)
     .map(([path, { frontmatter = {}, default: Body }]) => {
@@ -42,16 +47,25 @@ export function parseContent(files: Record<string, ContentFile>) {
         return value;
       };
 
+      const start = monthYear("start");
+      let end: Date | "present" | undefined;
+      if (frontmatter.end === "present") end = "present";
+      else if (frontmatter.end !== undefined) end = monthYear("end");
+      if (end instanceof Date && end < start) {
+        throw new Error(`${path}: "end" is before "start"`);
+      }
+
       return {
         id: idFromPath(path),
         path,
         title: text("title"),
-        date: monthYear("date"),
+        start,
+        end,
         description: text("description"),
         image: frontmatter.image === undefined ? undefined : text("image"),
         github: frontmatter.github === undefined ? undefined : url("github"),
         Body,
       };
     })
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
+    .sort((a, b) => sortTime(b) - sortTime(a) || b.start.getTime() - a.start.getTime());
 }

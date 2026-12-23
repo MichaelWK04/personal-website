@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { FaGithub } from "react-icons/fa6";
 import { Link, useParams } from "react-router";
+import { formatDateRange } from "../../formatDateRange";
 import { getProject } from "../../projects";
 import Section from "../home/components/Section";
 import NotFound from "../not-found";
@@ -15,7 +16,7 @@ export default function ProjectPage() {
   const project = getProject(id);
   if (!project) return <NotFound />;
 
-  const { title, date, github, Body } = project;
+  const { title, start, end, github, Body } = project;
 
   return (
     <Section id="project" accent="blue">
@@ -30,7 +31,7 @@ export default function ProjectPage() {
       <header className="mt-8">
         <h1>{title}</h1>
         <p className="mt-2 text-muted">
-          {date.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+          {formatDateRange({ start, end })}
         </p>
         {github && (
           <a

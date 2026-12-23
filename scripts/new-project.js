@@ -43,8 +43,15 @@ if (existsSync(dir)) fail(`A project called "${id}" already exists: ${relative("
 
 const now = new Date();
 const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-const date = await ask("Date, YYYY-MM", thisMonth);
-if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(date)) fail(`"${date}" must be YYYY-MM, like ${thisMonth}.`);
+const isMonth = (value) => /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+const start = await ask("Start date, YYYY-MM", thisMonth);
+if (!isMonth(start)) fail(`"${start}" must be YYYY-MM, like ${thisMonth}.`);
+
+const end = await ask('End date, YYYY-MM or "present" (optional, Enter to skip)');
+if (end && end !== "present") {
+  if (!isMonth(end)) fail(`"${end}" must be YYYY-MM, like ${thisMonth}, or "present".`);
+  if (end < start) fail(`The end date (${end}) is before the start date (${start}).`);
+}
 
 const description = await ask("One-line description, shown on the card");
 if (!description) fail("A description is required.");
@@ -56,7 +63,8 @@ rl.close();
 // JSON.stringify gives a valid YAML string, so quotes and colons can't break the frontmatter.
 const frontmatter = [
   `title: ${JSON.stringify(title)}`,
-  `date: ${date}`,
+  `start: ${start}`,
+  end ? `end: ${end}` : "# end: YYYY-MM, or present if ongoing",
   `description: ${JSON.stringify(description)}`,
   github ? `github: ${github}` : "# github: https://github.com/you/repo",
   "# image: cover.png  <- cover for the card and page; put the file in this folder",
