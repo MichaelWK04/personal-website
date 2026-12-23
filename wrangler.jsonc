@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-website",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    // Vite's build output
+    "directory": "./dist",
+    // Serve index.html for any path that isn't a file, so React Router handles
+    // /projects/:id and shows its own 404 page for unknown paths.
+    "not_found_handling": "single-page-application"
+  }
+}
