@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import Section from "../home/components/Section";
-import { FaAngleLeft } from "react-icons/fa6";
 
 export default function NotFound() {
   return (
