@@ -1,14 +1,14 @@
 ---
 title: "Apache Superset"
 start: 2026-12
-description: "Merged Open Source contribution to Apache Superset: Implemented CSS Templates importing/exporting"
+description: "Merged open-source contribution for Apache Superset: Implemented new import and export feature for CSS Templates"
 github: https://github.com/apache/superset
 image: superset.png
 ---
 
-[Apache Superset](https://superset.apache.org/) is an open source data visualization and dashboards platform with over 70k stars on GitHub and used by hundreds of companies.
+[Apache Superset](https://superset.apache.org/) is an open-source data visualization and dashboards platform with over 70k stars on GitHub and used by hundreds of companies.
 
-Users can style dashboards using CSS with CSS Templates, but importing/exporting required copying and pasting text. A group and I contributed a feature that lets users import and export one or more CSS Templates using CSS files. I worked on the importing, which takes one or more CSS files and converts the file into Superset's CSS Template schema.
+Users can style dashboards using CSS with CSS Templates, but importing/exporting required copying and pasting text. A group and I contributed a new feature that lets users import and export one or more CSS Templates using CSS files. I worked on the importing, which takes one or more CSS files and converts the file into Superset's CSS Template schema.
 
 [Link to Merged Pull Request](https://github.com/apache/superset/pull/46651)
 

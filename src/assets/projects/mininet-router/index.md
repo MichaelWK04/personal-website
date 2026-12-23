@@ -4,7 +4,7 @@ start: 2026-10
 description: "Implemented forwarding logic for simulated router"
 ---
 
-Mininet is an open source network emulator which creates realistic virtualized networks. I implemented forwarding logic, allowing packets to travel through the router to connected the packet's destination. The router is written in C.
+Mininet is an open-source network emulator which creates realistic virtualized networks. I implemented forwarding logic, allowing packets to travel through the router to connected the packet's destination. The router is written in C.
 
 ### Changes made
 * Implemented ARP cache and queue, allowing the router to store and remember MAC addresses.
