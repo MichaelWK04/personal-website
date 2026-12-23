@@ -24,7 +24,7 @@ export default function ProjectPage() {
         to="/#projects"
         className="text-muted transition-colors hover:text-(--section-accent)"
       >
-        ← Back to projects
+        &lt; Back to Home
       </Link>
 
       <header className="mt-8">

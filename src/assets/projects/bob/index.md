@@ -13,7 +13,4 @@ Here are some implementation details:
 * Uses a script to generate project detail files. 
 * Uses [Catpuccin](https://catppuccin.com/) colour palettes.
 * Deployed using Cloudflare
-<!--
-Images: put them in this folder and reference them relatively, e.g.
-![Screenshot of the app](./screenshot.png)
--->
+
