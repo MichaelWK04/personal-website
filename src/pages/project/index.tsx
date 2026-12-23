@@ -15,7 +15,7 @@ export default function ProjectPage() {
   const project = getProject(id);
   if (!project) return <NotFound />;
 
-  const { title, date, description, image, github, Body } = project;
+  const { title, date, description, github, Body } = project;
 
   return (
     <Section id="project" accent="blue">
