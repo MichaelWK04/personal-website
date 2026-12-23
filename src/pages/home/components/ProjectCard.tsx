@@ -17,7 +17,8 @@ export default function ProjectCard({ id, title, date, description, image }: Pro
           alt=""
           loading="lazy"
           decoding="async"
-          className="order-first aspect-3/2 w-full object-cover sm:order-last sm:w-3xs sm:shrink-0"
+          className="order-first h-auto max-h-80 w-full self-start object-contain
+          sm:order-last sm:w-3xs sm:shrink-0"
         />
       )}
     </Card>

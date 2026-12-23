@@ -46,8 +46,6 @@ export default function ProjectPage() {
         )}
       </header>
 
-      {image && <img src={image} alt="" className="mt-8 aspect-3/2 w-full object-cover" />}
-
       <article className="prose mt-8 max-w-none">
         <Body components={components} />
       </article>
