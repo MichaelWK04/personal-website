@@ -1,8 +1,14 @@
+import type { MDXComponents } from "mdx/types";
 import { FaGithub } from "react-icons/fa6";
 import { Link, useParams } from "react-router";
 import { getProject } from "../../projects";
 import Section from "../home/components/Section";
 import NotFound from "../not-found";
+
+/** Images in the markdown body load only when scrolled near. */
+const components: MDXComponents = {
+  img: (props) => <img loading="lazy" decoding="async" {...props} />,
+};
 
 export default function ProjectPage() {
   const { id = "" } = useParams();
@@ -43,7 +49,7 @@ export default function ProjectPage() {
       {image && <img src={image} alt="" className="mt-8 aspect-3/2 w-full object-cover" />}
 
       <article className="prose mt-8 max-w-none">
-        <Body />
+        <Body components={components} />
       </article>
     </Section>
   );

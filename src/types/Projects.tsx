@@ -1,3 +1,4 @@
+import type { MDXComponents } from "mdx/types";
 import type { ComponentType } from "react";
 
 export type Project = {
@@ -7,5 +8,5 @@ export type Project = {
   description: string;
   image?: string;
   github?: string;
-  Body: ComponentType;
+  Body: ComponentType<{ components?: MDXComponents }>;
 };

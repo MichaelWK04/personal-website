@@ -1,13 +1,23 @@
 import type { ComponentType } from "react";
 
+import type { MDXComponents } from "mdx/types";
+
 export type ContentFile = {
   frontmatter?: Record<string, unknown>;
-  default: ComponentType;
+  default: ComponentType<{ components?: MDXComponents }>;
 };
+
+/** "./a/my-post.md" → "my-post"; "./a/my-post/index.md" → "my-post" */
+function idFromPath(path: string) {
+  const parts = path.split("/");
+  const file = parts.pop()!;
+  return file === "index.md" ? parts.pop()! : file.replace(/\.md$/, "");
+}
 
 export function parseContent(files: Record<string, ContentFile>) {
   return Object.entries(files)
     .map(([path, { frontmatter = {}, default: Body }]) => {
+      path = path.replace(/^\.\//, "src/");
       const text = (key: string) => {
         const value = frontmatter[key];
         if (typeof value !== "string" || !value) {
@@ -33,7 +43,8 @@ export function parseContent(files: Record<string, ContentFile>) {
       };
 
       return {
-        id: path.split("/").pop()!.replace(/\.md$/, ""),
+        id: idFromPath(path),
+        path,
         title: text("title"),
         date: monthYear("date"),
         description: text("description"),
